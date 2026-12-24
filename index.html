@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hihi ✨</title>
+  <style>
+    :root { --bg1:#1a0b2e; --bg2:#2d1b4e; --accent:#a855f7; --accent2:#22d3ee; }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      font-family:'Segoe UI', system-ui, sans-serif; overflow:hidden;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#fff;
+    }
+    .card {
+      text-align:center; padding:48px 40px; border-radius:24px;
+      background:rgba(255,255,255,0.06); backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,0.12);
+      box-shadow:0 20px 60px rgba(0,0,0,0.4); z-index:2;
+    }
+    h1 {
+      font-size:4rem; margin-bottom:12px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      animation:float 3s ease-in-out infinite;
+    }
+    p { opacity:0.8; font-size:1.1rem; margin-bottom:24px; }
+    button {
+      padding:12px 28px; font-size:1rem; border:none; border-radius:999px;
+      cursor:pointer; color:#fff; font-weight:600;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+      transition:transform .15s ease, box-shadow .15s ease;
+    }
+    button:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(168,85,247,.5); }
+    #count { margin-top:18px; font-size:.95rem; opacity:.7; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .blob { position:absolute; border-radius:50%; filter:blur(60px); opacity:.5; z-index:1; }
+    .b1 { width:300px; height:300px; background:var(--accent); top:-80px; left:-80px; }
+    .b2 { width:260px; height:260px; background:var(--accent2); bottom:-70px; right:-70px; }
+  </style>
+</head>
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="card">
+    <h1>hihi ✨</h1>
+    <p>Chào mừng tới repo đầu tiên của bạn 🎉</p>
+    <button onclick="poke()">Bấm tớ đi!</button>
+    <div id="count">Đã bấm: 0 lần</div>
+  </div>
+  <script>
+    let n = 0;
+    const emojis = ['🎈','🔥','🚀','💜','⭐','🎉','😎','🌈'];
+    function poke() {
+      n++;
+      document.getElementById('count').textContent =
+        'Đã bấm: ' + n + ' lần ' + emojis[n % emojis.length];
+    }
+  </script>
+</body>
+</html>
